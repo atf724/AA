@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf5ff">
+  <meta name="description" content="Портфолио Алпамыса и Алиаскара — друзей и одноклассников из РФМШ.">
+  <title>Алпамыс и Алиаскар</title>
+  <style>
+    :root {
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: #23384b;
+      background: #f7fbff;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --blue: #2879c7;
+      --blue-dark: #185b9c;
+      --pale-blue: #eaf5ff;
+      --line: #d7e8f5;
+      --muted: #64788b;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body { min-width: 320px; margin: 0; }
+    a { color: inherit; }
+    button { font: inherit; }
+    .page { width: min(1060px, calc(100% - 40px)); margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #23384b;
+      font-size: 14px;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--blue);
+      color: white;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .site-nav { display: flex; align-items: center; gap: 3px; }
+    .site-nav a { padding: 8px 10px; border-radius: 7px; color: #536b80; font-size: 12px; font-weight: 650; text-decoration: none; }
+    .site-nav a:hover { background: var(--pale-blue); color: var(--blue-dark); }
+
+    .language-switch {
+      display: flex;
+      gap: 3px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--white);
+    }
+
+    .language-switch button {
+      min-width: 37px;
+      height: 29px;
+      padding: 0 7px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .language-switch button[aria-pressed="true"] { background: var(--pale-blue); color: var(--blue-dark); }
+    .language-switch button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+    .hero {
+      padding: clamp(30px, 6vw, 58px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--pale-blue);
+    }
+
+    .eyebrow, .section-kicker {
+      margin: 0 0 12px;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      color: #1e3448;
+      font-size: clamp(38px, 7vw, 68px);
+      font-weight: 800;
+      letter-spacing: -.055em;
+      line-height: 1.04;
+    }
+
+    .hero-text {
+      max-width: 650px;
+      margin: 18px 0 0;
+      color: #50677c;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 21px; }
+
+    .hero-tag {
+      padding: 7px 11px;
+      border: 1px solid #c9dfef;
+      border-radius: 999px;
+      background: rgba(255,255,255,.82);
+      color: #315d82;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 24px;
+      padding: 10px 15px;
+      border-radius: 8px;
+      background: var(--blue);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hero-link:hover { background: var(--blue-dark); }
+    .section { padding: 66px 0 0; }
+    .section-title { margin: 0; font-size: clamp(27px, 4vw, 38px); font-weight: 750; letter-spacing: -.04em; }
+    .section-intro { max-width: 640px; margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 23px;
+    }
+
+    .profile-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+    }
+
+    .profile-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 21px;
+      border-bottom: 1px solid var(--line);
+      background: #f3f9ff;
+    }
+
+    .profile-heading h3 { margin: 0; font-size: 21px; font-weight: 750; letter-spacing: -.03em; }
+
+    .age {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #e4f1fc;
+      color: var(--blue-dark);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .facts { display: grid; gap: 0; margin: 0; padding: 6px 21px 12px; }
+    .fact { display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 12px; padding: 13px 0; border-bottom: 1px solid #edf3f8; }
+    .fact:last-child { border-bottom: 0; }
+    .fact dt { color: var(--muted); font-size: 12px; font-weight: 650; }
+    .fact dd { margin: 0; color: #31485d; font-size: 13px; line-height: 1.55; }
+
+    .timeline { display: grid; gap: 11px; margin: 23px 0 0; padding: 0; list-style: none; }
+    .timeline-item { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 16px; padding: 17px 19px; border: 1px solid var(--line); border-radius: 11px; background: var(--white); }
+    .timeline-time { color: var(--blue-dark); font-size: 12px; font-weight: 700; }
+    .timeline-item p { margin: 0; color: #526b80; font-size: 13px; line-height: 1.6; }
+
+    .record-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 23px; }
+    .record-card { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+    .record-card h3 { margin: 0; padding: 17px 19px; border-bottom: 1px solid var(--line); background: #f3f9ff; font-size: 17px; font-weight: 750; }
+    .record-item { padding: 16px 19px; border-bottom: 1px solid #edf3f8; }
+    .record-item:last-child { border-bottom: 0; }
+    .record-label { margin: 0 0 6px; color: var(--blue); font-size: 11px; font-weight: 750; text-transform: uppercase; }
+    .record-value { margin: 0; color: #40586d; font-size: 13px; line-height: 1.6; }
+
+    .goal-reason { margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 23px;
+    }
+
+    .goal-card {
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+    }
+
+    .goal-card h3 { margin: 0; color: #294861; font-size: 16px; font-weight: 750; }
+    .goal-label { margin: 18px 0 5px; color: var(--blue); font-size: 11px; font-weight: 750; text-transform: uppercase; }
+    .goal-text { margin: 0; color: #344d63; font-size: 16px; font-weight: 700; line-height: 1.5; }
+    .fun-fact { margin-top: 18px; padding-top: 14px; border-top: 1px solid #edf3f8; }
+    .fun-fact span { color: var(--muted); font-size: 11px; font-weight: 650; }
+    .fun-fact p { margin: 5px 0 0; color: #526b80; font-size: 13px; line-height: 1.6; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 23px;
+    }
+
+    .contact-card {
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+    }
+
+    .contact-card h3 { margin: 0; font-size: 17px; font-weight: 750; }
+    .contact-card p { margin: 6px 0 15px; color: var(--muted); font-size: 12px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .contact-link {
+      display: inline-flex;
+      min-height: 36px;
+      align-items: center;
+      gap: 7px;
+      padding: 0 11px;
+      border: 1px solid #c9dfef;
+      border-radius: 7px;
+      background: #f5faff;
+      color: var(--blue-dark);
+      font-size: 12px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .contact-link:hover { background: var(--pale-blue); }
+
+    .secret-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 23px; }
+    .secret-card { padding: 21px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+    .secret-card h3 { margin: 0 0 14px; font-size: 17px; font-weight: 750; }
+    .secret-card label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 12px; font-weight: 650; }
+    .secret-form-row { display: flex; gap: 8px; }
+    .secret-form-row input { width: 100%; min-width: 0; height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; color: #31485d; }
+    .secret-form-row input:focus { border-color: var(--blue); outline: 2px solid #d5eaff; }
+    .secret-form-row button { min-height: 38px; padding: 0 12px; border: 0; border-radius: 7px; background: var(--blue); color: white; cursor: pointer; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .secret-form-row button:hover { background: var(--blue-dark); }
+    .secret-feedback { min-height: 18px; margin: 9px 0 0; color: var(--muted); font-size: 12px; }
+    .secret-reward { display: grid; min-height: 76px; place-items: center; margin-top: 8px; border-radius: 9px; background: var(--pale-blue); font-size: 40px; }
+    .secret-reward[hidden] { display: none; }
+
+    footer {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      grid-template-areas: "message credit top";
+      min-height: 72px;
+      align-items: center;
+      gap: 12px;
+      margin-top: 62px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    footer > span:first-child { grid-area: message; }
+    .site-credit { grid-area: credit; justify-self: center; color: #8ba0b2; font-size: 10px; letter-spacing: .03em; white-space: nowrap; }
+    footer a { grid-area: top; justify-self: end; color: var(--blue-dark); text-decoration: none; }
+
+    @media (max-width: 680px) {
+      .page { width: min(100% - 28px, 520px); }
+      .topbar { min-height: 66px; flex-wrap: wrap; }
+      .brand { font-size: 12px; }
+      .site-nav { order: 3; flex-basis: 100%; justify-content: space-between; overflow-x: auto; }
+      .site-nav a { padding: 7px 8px; white-space: nowrap; }
+      .hero { border-radius: 13px; }
+      .profile-grid, .record-grid, .goal-grid, .contact-grid, .secret-grid { grid-template-columns: 1fr; gap: 12px; }
+      .site-nav { justify-content: flex-start; gap: 2px; }
+      .timeline-item { grid-template-columns: 1fr; gap: 5px; }
+      .section { padding-top: 52px; }
+      footer { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "message top" "credit credit"; margin-top: 48px; padding: 14px 0; }
+    }
+
+    @media (max-width: 400px) {
+      .fact { grid-template-columns: 85px minmax(0, 1fr); gap: 8px; }
+      .brand { gap: 7px; font-size: 11px; }
+      .brand-mark { width: 27px; height: 27px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Алпамыс и Алиаскар">
+        <span class="brand-mark" aria-hidden="true">A+A</span>
+        <span>ALPAMYS &amp; ALIASKAR</span>
+      </a>
+      <nav class="site-nav" aria-label="Разделы сайта">
+        <a href="#profiles" data-i18n="navProfiles">Профили</a>
+        <a href="#story" data-i18n="navStory">История</a>
+        <a href="#football" data-i18n="navFootball">Футбол</a>
+        <a href="#records" data-i18n="navRecords">Рекорды</a>
+        <a href="#goals" data-i18n="navGoals">Цели</a>
+        <a href="#contacts" data-i18n="navContacts">Контакты</a>
+      </nav>
+      <nav class="language-switch" aria-label="Выбор языка">
+        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" data-lang="kk" aria-pressed="false">KZ</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <p class="eyebrow" data-i18n="heroKicker">Друзья · одноклассники · РФМШ</p>
+        <h1>Алпамыс и Алиаскар</h1>
+        <p class="hero-text" data-i18n="heroText">Друзья и одноклассники, которые стали друг другу как братья. Вместе играют в футбол и Brawl Stars.</p>
+        <div class="hero-tags">
+          <span class="hero-tag" data-i18n="tagFootball">Футбол</span>
+          <span class="hero-tag" data-i18n="tagGame">Brawl Stars</span>
+        </div>
+        <a class="hero-link" href="#profiles"><span data-i18n="heroButton">Наши профили</span><span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="section" id="profiles">
+        <p class="section-kicker" data-i18n="profilesKicker">ЗНАКОМЬТЕСЬ</p>
+        <h2 class="section-title" data-i18n="profilesTitle">Два профиля</h2>
+        <p class="section-intro" data-i18n="profilesIntro">У каждого свои увлечения и достижения — и общая любовь к футболу.</p>
+
+        <div class="profile-grid">
+          <article class="profile-card">
+            <header class="profile-heading">
+              <h3>Алпамыс</h3>
+              <span class="age" data-i18n="ageAlpamy">14 лет</span>
+            </header>
+            <dl class="facts">
+              <div class="fact"><dt data-i18n="schoolLabel">Учёба</dt><dd data-i18n="schoolAlpamy">Ученик РФМШ</dd></div>
+              <div class="fact"><dt data-i18n="interestsLabel">Интересы</dt><dd data-i18n="interestsAlpamy">Футбол и Brawl Stars</dd></div>
+              <div class="fact"><dt data-i18n="skillLabel">Навык</dt><dd data-i18n="skillAlpamy">Научился делать колесо примерно три недели назад</dd></div>
+            </dl>
+          </article>
+
+          <article class="profile-card">
+            <header class="profile-heading">
+              <h3>Алиаскар</h3>
+              <span class="age" data-i18n="ageAliaskar">15 лет</span>
+            </header>
+            <dl class="facts">
+              <div class="fact"><dt data-i18n="schoolLabel">Учёба</dt><dd data-i18n="schoolAliaskar">Тоже учится в РФМШ</dd></div>
+              <div class="fact"><dt data-i18n="interestsLabel">Интересы</dt><dd data-i18n="interestsAliaskar">Футбол, шахматы, Brawl Stars и Marvel Doomsday</dd></div>
+              <div class="fact"><dt data-i18n="skillLabel">Навыки</dt><dd data-i18n="skillsAliaskar">Подтягивается на турнике, изучает физику</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="story">
+        <p class="section-kicker" data-i18n="storyKicker">НАША ИСТОРИЯ</p>
+        <h2 class="section-title" data-i18n="storyTitle">Как мы подружились</h2>
+        <ol class="timeline">
+          <li class="timeline-item">
+            <strong class="timeline-time" data-i18n="storyWhenMet">7 класс · около 2 лет назад</strong>
+            <p data-i18n="storyMet">Тогда Алпамыс и Алиаскар познакомились.</p>
+          </li>
+          <li class="timeline-item">
+            <strong class="timeline-time" data-i18n="storyWhenClose">Около 1,5 лет назад</strong>
+            <p data-i18n="storyClose">Алпамыс перешёл в интернат, где живёт Алиаскар. Так они начали общаться ближе.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" id="football">
+        <p class="section-kicker" data-i18n="footballKicker">ФУТБОЛ</p>
+        <h2 class="section-title" data-i18n="footballTitle">Каждый играет по-своему</h2>
+        <p class="section-intro" data-i18n="footballIntro">Любимые игроки, позиции и то, что им больше всего нравится на поле.</p>
+        <div class="profile-grid">
+          <article class="profile-card">
+            <header class="profile-heading"><h3>Алпамыс</h3></header>
+            <dl class="facts">
+              <div class="fact"><dt data-i18n="footballerLabel">Любимый игрок</dt><dd data-i18n="footballerAlpamy">Килиан Мбаппе</dd></div>
+              <div class="fact"><dt data-i18n="positionLabel">Позиции</dt><dd data-i18n="positionAlpamy">Вратарь и защита</dd></div>
+              <div class="fact"><dt data-i18n="favoritePartLabel">Больше всего нравится</dt><dd data-i18n="favoritePartAlpamy">Делать сейвы</dd></div>
+            </dl>
+          </article>
+          <article class="profile-card">
+            <header class="profile-heading"><h3>Алиаскар</h3></header>
+            <dl class="facts">
+              <div class="fact"><dt data-i18n="footballerLabel">Любимый игрок</dt><dd data-i18n="footballerAliaskar">Криштиану Роналду</dd></div>
+              <div class="fact"><dt data-i18n="positionLabel">Позиция</dt><dd data-i18n="positionAliaskar">Вратарь</dd></div>
+              <div class="fact"><dt data-i18n="favoritePartLabel">Больше всего нравится</dt><dd data-i18n="favoritePartAliaskar">Забивать голы</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="records">
+        <p class="section-kicker" data-i18n="recordsKicker">РЕКОРДЫ</p>
+        <h2 class="section-title" data-i18n="recordsTitle">Рекорды и антирекорды</h2>
+        <div class="record-grid">
+          <article class="record-card">
+            <h3>Алпамыс</h3>
+            <div class="record-item">
+              <p class="record-label" data-i18n="recordLabel">Рекорд</p>
+              <p class="record-value" data-i18n="recordAlpamy">Закончил базу по геометрии за 6 часов.</p>
+            </div>
+            <div class="record-item">
+              <p class="record-label" data-i18n="antirecordLabel">Антирекорд</p>
+              <p class="record-value" data-i18n="antirecordAlpamy">Пока не назван — добавим, когда Алпамыс пришлёт.</p>
+            </div>
+          </article>
+          <article class="record-card">
+            <h3>Алиаскар</h3>
+            <div class="record-item">
+              <p class="record-label" data-i18n="recordLabel">Рекорд</p>
+              <p class="record-value" data-i18n="recordAliaskar">Единственный трёхкратный чемпион по футболу среди девятиклассников.</p>
+            </div>
+            <div class="record-item">
+              <p class="record-label" data-i18n="antirecordLabel">Антирекорд</p>
+              <p class="record-value" data-i18n="antirecordAliaskar">Самый быстрый поход в душ — 27 минут 3 секунды; обычно это занимает около часа.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="goals">
+        <p class="section-kicker" data-i18n="goalsKicker">ПЛАНЫ И ФАКТЫ</p>
+        <h2 class="section-title" data-i18n="goalsTitle">К чему идём</h2>
+        <p class="section-intro" data-i18n="goalsIntro">У каждого своя цель и своя история.</p>
+        <div class="goal-grid">
+          <article class="goal-card">
+            <h3>Алпамыс</h3>
+            <p class="goal-label" data-i18n="goalLabel">Цель</p>
+            <p class="goal-text" data-i18n="goalAlpamy">Выучить французский язык</p>
+            <p class="goal-reason" data-i18n="goalWhyAlpamy">Потому что ему нравится Франция.</p>
+            <div class="fun-fact">
+              <span data-i18n="factLabel">Интересный факт</span>
+              <p data-i18n="factAlpamy">Считает себя одним из лучших вратарей школы — после одного человека, чьё имя оставим в секрете.</p>
+            </div>
+          </article>
+          <article class="goal-card">
+            <h3>Алиаскар</h3>
+            <p class="goal-label" data-i18n="goalLabel">Цель</p>
+            <p class="goal-text" data-i18n="goalAliaskar">Занять призовое место на олимпиадах</p>
+            <p class="goal-reason" data-i18n="goalWhyAliaskar">Это поможет ему поступить в университет.</p>
+            <div class="fun-fact">
+              <span data-i18n="factLabel">Интересный факт</span>
+              <p data-i18n="factAliaskar">За последние два года Алиаскар изменился в лучшую сторону.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="contacts">
+        <p class="section-kicker" data-i18n="contactsKicker">КОНТАКТЫ</p>
+        <h2 class="section-title" data-i18n="contactsTitle">На связи</h2>
+        <p class="section-intro" data-i18n="contactsIntro">Выберите, кому хотите написать.</p>
+        <div class="contact-grid">
+          <article class="contact-card">
+            <h3>Алпамыс</h3>
+            <p data-i18n="contactAlpamy">Контакты Алпамыса</p>
+            <div class="contact-links">
+              <a class="contact-link" href="https://wa.me/77085801976" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="contact-link" href="https://www.tiktok.com/@biss29tfa" target="_blank" rel="noopener noreferrer">TikTok</a>
+            </div>
+          </article>
+          <article class="contact-card">
+            <h3>Алиаскар</h3>
+            <p data-i18n="contactAliaskar">Контакты Алиаскара</p>
+            <div class="contact-links">
+              <a class="contact-link" href="https://wa.me/77470527539" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="contact-link" href="https://www.tiktok.com/@netaliat" target="_blank" rel="noopener noreferrer">TikTok</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="secret">
+        <p class="section-kicker" data-i18n="secretKicker">СЕКРЕТНЫЙ УРОВЕНЬ</p>
+        <h2 class="section-title" data-i18n="secretTitle">Угадай код</h2>
+        <div class="secret-grid">
+          <form class="secret-card" data-secret="alpamys">
+            <h3>Алпамыс</h3>
+            <label for="alpamys-secret-code" data-i18n="secretPasswordLabel">Пароль</label>
+            <div class="secret-form-row">
+              <input id="alpamys-secret-code" type="password" autocomplete="off" spellcheck="false">
+              <button type="submit" data-i18n="secretSubmit">Проверить</button>
+            </div>
+            <p class="secret-feedback" aria-live="polite"></p>
+            <div class="secret-reward" hidden aria-label="Сюрприз">😎</div>
+          </form>
+          <form class="secret-card" data-secret="aliaskar">
+            <h3>Алиаскар</h3>
+            <label for="aliaskar-secret-code" data-i18n="secretPasswordLabel">Пароль</label>
+            <div class="secret-form-row">
+              <input id="aliaskar-secret-code" type="password" autocomplete="off" spellcheck="false">
+              <button type="submit" data-i18n="secretSubmit">Проверить</button>
+            </div>
+            <p class="secret-feedback" aria-live="polite"></p>
+            <div class="secret-reward" hidden aria-label="Сюрприз">😎</div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span data-i18n="footerText">Дружба, футбол и хорошее настроение</span>
+      <span class="site-credit">Designed by atf724</span>
+      <a href="#top" data-i18n="backTop">Наверх ↑</a>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const translations = {
+        ru: {
+          navProfiles: "Профили",
+          navStory: "История",
+          navFootball: "Футбол",
+          navRecords: "Рекорды",
+          navGoals: "Цели",
+          navContacts: "Контакты",
+          heroKicker: "Друзья · одноклассники · РФМШ",
+          heroText: "Друзья и одноклассники, которые стали друг другу как братья. Вместе играют в футбол и Brawl Stars.",
+          tagFootball: "Футбол",
+          tagGame: "Brawl Stars",
+          heroButton: "Наши профили",
+          profilesKicker: "ЗНАКОМЬТЕСЬ",
+          profilesTitle: "Два профиля",
+          profilesIntro: "У каждого свои увлечения и достижения — и общая любовь к футболу.",
+          ageAlpamy: "14 лет",
+          ageAliaskar: "15 лет",
+          schoolLabel: "Учёба",
+          schoolAlpamy: "Ученик РФМШ",
+          schoolAliaskar: "Тоже учится в РФМШ",
+          interestsLabel: "Интересы",
+          interestsAlpamy: "Футбол и Brawl Stars",
+          interestsAliaskar: "Футбол, шахматы, Brawl Stars и Marvel Doomsday",
+          skillLabel: "Навык",
+          skillAlpamy: "Научился делать колесо примерно три недели назад",
+          skillsAliaskar: "Подтягивается на турнике, изучает физику",
+          storyKicker: "НАША ИСТОРИЯ",
+          storyTitle: "Как мы подружились",
+          storyWhenMet: "7 класс · около 2 лет назад",
+          storyMet: "Тогда Алпамыс и Алиаскар познакомились.",
+          storyWhenClose: "Около 1,5 лет назад",
+          storyClose: "Алпамыс перешёл в интернат, где живёт Алиаскар. Так они начали общаться ближе.",
+          footballKicker: "ФУТБОЛ",
+          footballTitle: "Каждый играет по-своему",
+          footballIntro: "Любимые игроки, позиции и то, что им больше всего нравится на поле.",
+          footballerLabel: "Любимый игрок",
+          footballerAlpamy: "Килиан Мбаппе",
+          positionLabel: "Позиции",
+          positionAlpamy: "Вратарь и защита",
+          favoritePartLabel: "Больше всего нравится",
+          favoritePartAlpamy: "Делать сейвы",
+          footballerAliaskar: "Криштиану Роналду",
+          positionAliaskar: "Вратарь",
+          favoritePartAliaskar: "Забивать голы",
+          recordsKicker: "РЕКОРДЫ",
+          recordsTitle: "Рекорды и антирекорды",
+          recordLabel: "Рекорд",
+          recordAlpamy: "Закончил базу по геометрии за 6 часов.",
+          antirecordLabel: "Антирекорд",
+          antirecordAlpamy: "Пока нет — Алпамыс пришлёт его позже.",
+          recordAliaskar: "Единственный трёхкратный чемпион по футболу среди девятиклассников.",
+          antirecordAliaskar: "Самый быстрый поход в душ — 27 минут 3 секунды; обычно это занимает около часа.",
+          goalsKicker: "ПЛАНЫ И ФАКТЫ",
+          goalsTitle: "К чему идём",
+          goalsIntro: "У каждого своя цель и своя история.",
+          goalLabel: "Цель",
+          goalAlpamy: "Выучить французский язык",
+          goalWhyAlpamy: "Потому что ему нравится Франция.",
+          goalAliaskar: "Занять призовое место на олимпиадах",
+          goalWhyAliaskar: "Он хочет поступить в университет.",
+          factLabel: "Интересный факт",
+          factAlpamy: "Считает себя одним из лучших вратарей школы — после одного человека, чьё имя оставим в секрете.",
+          factAliaskar: "За последние два года Алиаскар изменился в лучшую сторону.",
+          contactsKicker: "КОНТАКТЫ",
+          contactsTitle: "На связи",
+          contactsIntro: "Выберите, кому хотите написать.",
+          contactAlpamy: "Контакты Алпамыса",
+          contactAliaskar: "Контакты Алиаскара",
+          secretKicker: "СЕКРЕТНЫЙ УРОВЕНЬ",
+          secretTitle: "Угадай код",
+          secretPasswordLabel: "Пароль",
+          secretSubmit: "Проверить",
+          secretWrong: "Код не подошёл. Попробуй ещё раз.",
+          secretSuccess: "Верно! Вот твой сюрприз:",
+          footerText: "Дружба, футбол и хорошее настроение",
+          backTop: "Наверх ↑"
+        },
+        kk: {
+          navProfiles: "Профильдер",
+          navStory: "Тарих",
+          navFootball: "Футбол",
+          navRecords: "Рекордтар",
+          navGoals: "Мақсаттар",
+          navContacts: "Байланыс",
+          heroKicker: "Достар · сыныптастар · РФММ",
+          heroText: "Бір-біріне туған бауырдай болып кеткен достар мен сыныптастар. Олар бірге футбол және Brawl Stars ойнайды.",
+          tagFootball: "Футбол",
+          tagGame: "Brawl Stars",
+          heroButton: "Біздің профильдер",
+          profilesKicker: "ТАНЫСЫҢЫЗ",
+          profilesTitle: "Екі профиль",
+          profilesIntro: "Әрқайсысының өз қызығушылығы мен жетістігі бар, ал футболға деген қызығушылықтары ортақ.",
+          ageAlpamy: "14 жаста",
+          ageAliaskar: "15 жаста",
+          schoolLabel: "Оқу",
+          schoolAlpamy: "РФММ оқушысы",
+          schoolAliaskar: "Ол да РФММ-де оқиды",
+          interestsLabel: "Қызығушылығы",
+          interestsAlpamy: "Футбол және Brawl Stars",
+          interestsAliaskar: "Футбол, шахмат, Brawl Stars және Marvel Doomsday",
+          skillLabel: "Дағдысы",
+          skillAlpamy: "Дөңгелек жасауды шамамен үш апта бұрын үйренді",
+          skillsAliaskar: "Турникке тартылады, физиканы оқып жүр",
+          storyKicker: "ДОСТЫҒЫМЫЗДЫҢ ТАРИХЫ",
+          storyTitle: "Қалай дос болдық",
+          storyWhenMet: "7-сынып · шамамен 2 жыл бұрын",
+          storyMet: "Алпамыс пен Алиаскар сол кезде танысқан.",
+          storyWhenClose: "Шамамен 1,5 жыл бұрын",
+          storyClose: "Алпамыс Алиаскар тұратын мектеп-интернатқа ауысты. Содан кейін жақынырақ араласа бастады.",
+          footballKicker: "ФУТБОЛ",
+          footballTitle: "Әрқайсысы өз мәнерінде ойнайды",
+          footballIntro: "Сүйікті футболшылары, позициялары және алаңда ұнататын нәрселері.",
+          footballerLabel: "Сүйікті футболшысы",
+          footballerAlpamy: "Килиан Мбаппе",
+          positionLabel: "Позициялары",
+          positionAlpamy: "Қақпашы және қорғаушы",
+          favoritePartLabel: "Ең ұнайтыны",
+          favoritePartAlpamy: "Допты қайтару, сейв жасау",
+          footballerAliaskar: "Криштиану Роналду",
+          positionAliaskar: "Қақпашы",
+          favoritePartAliaskar: "Гол соғу",
+          recordsKicker: "РЕКОРДТАР",
+          recordsTitle: "Рекордтар мен антирекордтар",
+          recordLabel: "Рекорд",
+          recordAlpamy: "Геометрия базасын 6 сағатта бітірді.",
+          antirecordLabel: "Антирекорд",
+          antirecordAlpamy: "Әзірге жоқ — Алпамыс кейін айтады.",
+          recordAliaskar: "9-сынып оқушылары арасындағы футболдан үш дүркін жалғыз чемпион.",
+          antirecordAliaskar: "Душ қабылдаудағы ең жылдам уақыты — 27 минут 3 секунд; әдетте шамамен бір сағат жұмсайды.",
+          goalsKicker: "ЖОСПАРЛАР МЕН ҚЫЗЫҚТЫ ФАКТІЛЕР",
+          goalsTitle: "Мақсаттарымыз",
+          goalsIntro: "Әрқайсысының өз мақсаты мен өз тарихы бар.",
+          goalLabel: "Мақсаты",
+          goalAlpamy: "Француз тілін үйрену",
+          goalWhyAlpamy: "Өйткені Францияны жақсы көреді.",
+          goalAliaskar: "Олимпиадаларда жүлделі орын алу",
+          goalWhyAliaskar: "Ол университетке түскісі келеді.",
+          factLabel: "Қызықты факт",
+          factAlpamy: "Мектептегі ең мықты қақпашылардың бірі екенін айтады. Одан мықты бір адам бар, бірақ оның атын құпияда қалдырамыз.",
+          factAliaskar: "Соңғы екі жылда Алиаскар жақсы жаққа өзгерді.",
+          contactsKicker: "БАЙЛАНЫС",
+          contactsTitle: "Байланыста болайық",
+          contactsIntro: "Кімге жазғыңыз келетінін таңдаңыз.",
+          contactAlpamy: "Алпамыстың байланыстары",
+          contactAliaskar: "Алиаскардың байланыстары",
+          secretKicker: "ҚҰПИЯ ДЕҢГЕЙ",
+          secretTitle: "Кодты тап",
+          secretPasswordLabel: "Құпиясөз",
+          secretSubmit: "Тексеру",
+          secretWrong: "Код қате. Қайта көр.",
+          secretSuccess: "Дұрыс! Сюрпризің:",
+          footerText: "Достық, футбол және көтеріңкі көңіл күй",
+          backTop: "Жоғары ↑"
+        },
+        en: {
+          navProfiles: "Profiles",
+          navStory: "Our story",
+          navFootball: "Football",
+          navRecords: "Records",
+          navGoals: "Goals",
+          navContacts: "Contacts",
+          heroKicker: "Friends · classmates · NSPHM",
+          heroText: "Friends and classmates who have become like brothers. They play football and Brawl Stars together.",
+          tagFootball: "Football",
+          tagGame: "Brawl Stars",
+          heroButton: "Our profiles",
+          profilesKicker: "MEET THE DUO",
+          profilesTitle: "Two profiles",
+          profilesIntro: "Different interests and achievements, with a shared love of football.",
+          ageAlpamy: "Age 14",
+          ageAliaskar: "Age 15",
+          schoolLabel: "School",
+          schoolAlpamy: "Student at NSPHM",
+          schoolAliaskar: "Also studies at NSHPM",
+          interestsLabel: "Interests",
+          interestsAlpamy: "Football and Brawl Stars",
+          interestsAliaskar: "Football, chess, Brawl Stars, and Marvel Doomsday",
+          skillLabel: "Skill",
+          skillAlpamy: "Learned to do a cartwheel about three weeks ago",
+          skillsAliaskar: "Can do pull-ups and is studying physics",
+          storyKicker: "OUR STORY",
+          storyTitle: "How we became friends",
+          storyWhenMet: "Grade 7 · about 2 years ago",
+          storyMet: "That's when Alpamys and Aliaskar first met.",
+          storyWhenClose: "About 1.5 years ago",
+          storyClose: "Alpamys moved into the boarding school where Aliaskar lives, and they started spending more time together.",
+          footballKicker: "FOOTBALL",
+          footballTitle: "They each play their own way",
+          footballIntro: "Favorite players, positions, and what they enjoy most on the pitch.",
+          footballerLabel: "Favorite player",
+          footballerAlpamy: "Kylian Mbappé",
+          positionLabel: "Positions",
+          positionAlpamy: "Goalkeeper and defense",
+          favoritePartLabel: "Favorite part",
+          favoritePartAlpamy: "Making saves",
+          footballerAliaskar: "Cristiano Ronaldo",
+          positionAliaskar: "Goalkeeper",
+          favoritePartAliaskar: "Scoring goals",
+          recordsKicker: "RECORDS",
+          recordsTitle: "Records & anti-records",
+          recordLabel: "Record",
+          recordAlpamy: "Finished the geometry basics in 6 hours.",
+          antirecordLabel: "Anti-record",
+          antirecordAlpamy: "Not yet — Alpamys will send one later.",
+          recordAliaskar: "The only three-time football champion among the ninth graders.",
+          antirecordAliaskar: "Fastest shower: 27 minutes 3 seconds (usually about an hour).",
+          goalsKicker: "GOALS & FUN FACTS",
+          goalsTitle: "What's next",
+          goalsIntro: "Each has a goal and a story of his own.",
+          goalLabel: "Goal",
+          goalAlpamy: "Learn French",
+          goalWhyAlpamy: "Because he likes France.",
+          goalAliaskar: "Earn a prize place in academic olympiads",
+          goalWhyAliaskar: "He wants to get into university.",
+          factLabel: "Fun fact",
+          factAlpamy: "He says he's one of the school's best goalkeepers, just behind one person whose name we'll keep secret.",
+          factAliaskar: "He's grown in a positive direction over the past two years.",
+          contactsKicker: "CONTACTS",
+          contactsTitle: "Get in touch",
+          contactsIntro: "Choose who you'd like to message.",
+          contactAlpamy: "Alpamys's contacts",
+          contactAliaskar: "Aliaskar's contacts",
+          secretKicker: "SECRET LEVEL",
+          secretTitle: "Guess the code",
+          secretPasswordLabel: "Code",
+          secretSubmit: "Check",
+          secretWrong: "That code didn't match. Try again.",
+          secretSuccess: "Correct! Here's your surprise:",
+          footerText: "Friendship, football, and good vibes",
+          backTop: "Back to top ↑"
+        }
+      };
+
+      const demoCodes = { alpamys: "Erkenaz", aliaskar: "Shynar" };
+
+      document.querySelectorAll(".secret-card").forEach((form) => {
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const code = form.querySelector("input").value.trim().toLowerCase();
+          const isCorrect = code === demoCodes[form.dataset.secret].toLowerCase();
+          const feedback = form.querySelector(".secret-feedback");
+          const reward = form.querySelector(".secret-reward");
+          const messages = translations[document.documentElement.lang];
+          reward.hidden = !isCorrect;
+          feedback.textContent = isCorrect ? messages.secretSuccess : messages.secretWrong;
+        });
+      });
+
+      document.querySelectorAll("[data-lang]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const language = button.dataset.lang;
+          if (!translations[language]) return;
+          document.documentElement.lang = language;
+          document.querySelectorAll("[data-i18n]").forEach((element) => {
+            element.textContent = translations[language][element.dataset.i18n];
+          });
+          document.querySelectorAll("[data-lang]").forEach((item) => {
+            item.setAttribute("aria-pressed", String(item === button));
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

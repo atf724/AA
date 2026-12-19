@@ -267,6 +267,7 @@
     .contact-link:hover { background: var(--pale-blue); }
 
     .secret-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 23px; }
+    .secret-hint { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
     .secret-card { padding: 21px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
     .secret-card h3 { margin: 0 0 14px; font-size: 17px; font-weight: 750; }
     .secret-card label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 12px; font-weight: 650; }
@@ -369,7 +370,7 @@
             <dl class="facts">
               <div class="fact"><dt data-i18n="schoolLabel">Учёба</dt><dd data-i18n="schoolAlpamy">Ученик РФМШ</dd></div>
               <div class="fact"><dt data-i18n="interestsLabel">Интересы</dt><dd data-i18n="interestsAlpamy">Футбол и Brawl Stars</dd></div>
-              <div class="fact"><dt data-i18n="skillLabel">Навык</dt><dd data-i18n="skillAlpamy">Научился делать колесо примерно три недели назад</dd></div>
+              <div class="fact"><dt data-i18n="skillLabel">Навык</dt><dd data-i18n="skillAlpamy">Сделал колесо с первого раза примерно три недели назад</dd></div>
             </dl>
           </article>
 
@@ -510,6 +511,7 @@
       <section class="section" id="secret">
         <p class="section-kicker" data-i18n="secretKicker">СЕКРЕТНЫЙ УРОВЕНЬ</p>
         <h2 class="section-title" data-i18n="secretTitle">Угадай код</h2>
+        <p class="secret-hint" data-i18n="secretHint">Код вводится английскими буквами.</p>
         <div class="secret-grid">
           <form class="secret-card" data-secret="alpamys">
             <h3>Алпамыс</h3>
@@ -532,6 +534,13 @@
             <div class="secret-reward" hidden aria-label="Сюрприз">😎</div>
           </form>
         </div>
+      </section>
+
+      <section class="section" id="quiz">
+        <p class="section-kicker" data-i18n="quizKicker">ВИКТОРИНА</p>
+        <h2 class="section-title" data-i18n="quizTitle">Проверь, что запомнил</h2>
+        <p class="section-intro" data-i18n="quizIntro">Ответь на вопросы о том, что узнал на сайте.</p>
+        <a class="hero-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdVLhppsFQmALDf29N-RICyE_BpGKoChMS1rNXWvq58MHh0ew/viewform?usp=dialog" target="_blank" rel="noopener noreferrer" data-i18n="quizButton">Пройти викторину</a>
       </section>
     </main>
 
@@ -569,7 +578,7 @@
           interestsAlpamy: "Футбол и Brawl Stars",
           interestsAliaskar: "Футбол, шахматы, Brawl Stars и Marvel Doomsday",
           skillLabel: "Навык",
-          skillAlpamy: "Научился делать колесо примерно три недели назад",
+          skillAlpamy: "Сделал колесо с первого раза примерно три недели назад",
           skillsAliaskar: "Подтягивается на турнике, изучает физику",
           storyKicker: "НАША ИСТОРИЯ",
           storyTitle: "Как мы подружились",
@@ -615,10 +624,15 @@
           contactAliaskar: "Контакты Алиаскара",
           secretKicker: "СЕКРЕТНЫЙ УРОВЕНЬ",
           secretTitle: "Угадай код",
+          secretHint: "Код вводится английскими буквами.",
           secretPasswordLabel: "Пароль",
           secretSubmit: "Проверить",
           secretWrong: "Код не подошёл. Попробуй ещё раз.",
           secretSuccess: "Верно! Вот твой сюрприз:",
+          quizKicker: "ВИКТОРИНА",
+          quizTitle: "Проверь, что запомнил",
+          quizIntro: "Ответь на вопросы о том, что узнал на сайте.",
+          quizButton: "Пройти викторину",
           footerText: "Дружба, футбол и хорошее настроение",
           backTop: "Наверх ↑"
         },
@@ -646,7 +660,7 @@
           interestsAlpamy: "Футбол және Brawl Stars",
           interestsAliaskar: "Футбол, шахмат, Brawl Stars және Marvel Doomsday",
           skillLabel: "Дағдысы",
-          skillAlpamy: "Дөңгелек жасауды шамамен үш апта бұрын үйренді",
+          skillAlpamy: "Дөңгелекті бірінші ретте жасап шықты — шамамен үш апта бұрын",
           skillsAliaskar: "Турникке тартылады, физиканы оқып жүр",
           storyKicker: "ДОСТЫҒЫМЫЗДЫҢ ТАРИХЫ",
           storyTitle: "Қалай дос болдық",
@@ -692,10 +706,15 @@
           contactAliaskar: "Алиаскардың байланыстары",
           secretKicker: "ҚҰПИЯ ДЕҢГЕЙ",
           secretTitle: "Кодты тап",
+          secretHint: "Кодты ағылшын әріптерімен енгізу керек.",
           secretPasswordLabel: "Құпиясөз",
           secretSubmit: "Тексеру",
           secretWrong: "Код қате. Қайта көр.",
           secretSuccess: "Дұрыс! Сюрпризің:",
+          quizKicker: "ВИКТОРИНА",
+          quizTitle: "Не есте қалғанын тексер",
+          quizIntro: "Сайттан білгендерің туралы сұрақтарға жауап бер.",
+          quizButton: "Викторинаны өту",
           footerText: "Достық, футбол және көтеріңкі көңіл күй",
           backTop: "Жоғары ↑"
         },
@@ -723,7 +742,7 @@
           interestsAlpamy: "Football and Brawl Stars",
           interestsAliaskar: "Football, chess, Brawl Stars, and Marvel Doomsday",
           skillLabel: "Skill",
-          skillAlpamy: "Learned to do a cartwheel about three weeks ago",
+          skillAlpamy: "Landed a cartwheel on his first try about three weeks ago",
           skillsAliaskar: "Can do pull-ups and is studying physics",
           storyKicker: "OUR STORY",
           storyTitle: "How we became friends",
@@ -769,16 +788,21 @@
           contactAliaskar: "Aliaskar's contacts",
           secretKicker: "SECRET LEVEL",
           secretTitle: "Guess the code",
+          secretHint: "Enter the code using English letters.",
           secretPasswordLabel: "Code",
           secretSubmit: "Check",
           secretWrong: "That code didn't match. Try again.",
           secretSuccess: "Correct! Here's your surprise:",
+          quizKicker: "QUIZ",
+          quizTitle: "Test what you've learned",
+          quizIntro: "Answer a few questions about what you learned on this site.",
+          quizButton: "Take the quiz",
           footerText: "Friendship, football, and good vibes",
           backTop: "Back to top ↑"
         }
       };
 
-      const demoCodes = { alpamys: "Erkenaz", aliaskar: "Shynar" };
+      const demoCodes = { alpamys: "Korpe", aliaskar: "GM" };
 
       document.querySelectorAll(".secret-card").forEach((form) => {
         form.addEventListener("submit", (event) => {
